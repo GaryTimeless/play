@@ -1,0 +1,31 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Familientest · KEKS</title><link rel="stylesheet" href="/play/assets/site.css">
+<style>
+body{background:#e1f7ff;margin:0;color:#142f54;font:700 17px/1.45 Nunito,sans-serif}
+main{max-width:660px;margin:auto;padding:20px}header{display:flex;align-items:center;gap:10px}a{color:inherit}header img{width:36px}
+h1,h2{font:800 2.2rem/1.05 Baloo,sans-serif;margin:20px 0 8px}h2{font-size:1.35rem;margin:0}p{margin:6px 0}article{background:#fffaf0;border:2px solid;border-radius:18px;padding:14px;margin:12px 0}
+textarea{display:block;width:100%;margin-top:5px;border:1px solid #7691a6;border-radius:8px;font:inherit;color:inherit;padding:8px;resize:vertical}
+button,.go{display:inline-block;font:inherit;border:2px solid;color:inherit;background:#ffca3b;border-radius:24px;padding:8px 16px;cursor:pointer;margin:8px 0;text-decoration:none}
+footer{margin-top:18px;font-size:15px}small{display:block}
+@media print{body{background:white;font-size:11pt}main{padding:0}button,.go,footer,small{display:none}article{margin:6px 0;padding:8px}textarea{height:42px}h1{margin-top:8px}}
+</style>
+<main><header><img src="/play/assets/keks.svg" alt=""> KEKS.studio · Familientest</header>
+<h1>Was fällt dir zuerst auf?</h1>
+<p>Etwa 10 Minuten pro Kind. Begleite die Kinder möglichst einzeln. Frag zuerst, ob sie Lust haben. Sie können jederzeit aufhören.</p>
+<p>„Heute testen wir das Spiel. Du kannst nichts falsch machen.“</p>
+<a class="go" href="/play/" target="_blank" rel="noopener">KEKS in neuem Tab öffnen ↗</a>
+<small>Ein Bogen pro Durchlauf. Keine Namen, Fotos oder Aufnahmen. Die Notizen bleiben auf dieser Seite und werden nicht an KEKS gesendet. Vor dem Schließen kopieren.</small>
+<article><h2>1 · Freie Wahl</h2><p>„Such dir ein Spiel aus.“ Lass das Kind selbst tippen. Welches Bild zieht es an? Wo wartet es oder tippt daneben?</p><textarea aria-label="Erste Wahl und erster Tipp" rows="2" placeholder="Erste Wahl, erster Tipp, Stolperstelle"></textarea></article>
+<article><h2>2 · Einsteigen</h2><p>Nach der freien Wahl kurz Fernweh anbieten. „Zeig mir, wie du hier loslegen würdest.“ Beobachte Stadtwahl und ersten Zug. Wenn es festhängt, hilf auf Wunsch und notiere wie.</p><textarea aria-label="Erster Zug" rows="2" placeholder="Stadt, erster Zug allein oder mit welcher Hilfe?"></textarea></article>
+<article><h2>3 · Noch eine Runde?</h2><p>Am Ende kurz abwarten. „Was möchtest du jetzt machen?“ Bei einem Abbruch das Kind aufhören lassen. Falls es erzählen mag, frag ohne Bildschirm: „Wohin sind die Leute gefahren? Was weißt du noch darüber?“</p><textarea aria-label="Weiterspielen und Erinnerung" rows="2" placeholder="Noch eine Runde, Wechsel oder Stopp? Ort und Detail"></textarea></article>
+<article><h2>4 · Der Designcheck</h2><p>Jüngere können zeigen, was sie behalten oder ändern würden. Ältere kannst du fragen: „Für wen ist die Seite gemacht? Woran merkst du das?“ Frag erst danach nach dem Keks.</p><textarea aria-label="Design" rows="2" placeholder="Was soll bleiben? Was sollte anders aussehen?"></textarea></article>
+<button type="button">Notizen kopieren</button> <span role="status"></span>
+<footer><a href="/play/backlog/">Backlog</a> · <a href="/play/impressum/">Impressum</a> · <a href="/play/datenschutz/">Datenschutz</a></footer></main>
+<script>
+document.querySelector('button').onclick=async()=>{
+ const status=document.querySelector('[role=status]')
+ const notes=Array.from(document.querySelectorAll('textarea')).filter(t=>t.value.trim()).map(t=>t.getAttribute('aria-label')+' – '+t.value.trim())
+ if(!notes.length){status.textContent='Noch keine Notizen.';return}
+ try{await navigator.clipboard.writeText(notes.join('\n'));status.textContent='Kopiert. Jetzt in deine Notizen einfügen.'}
+ catch{status.textContent='Bitte den Text in den Feldern manuell kopieren.'}
+}
+</script></html>

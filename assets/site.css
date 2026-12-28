@@ -1,0 +1,48 @@
+@font-face{font-family:Baloo;src:url(baloo.woff2);font-weight:800;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+.portal{display:flex;flex-direction:column;min-height:100svh;margin:0;font:700 18px/1.6 Nunito,sans-serif;color:#142f54;background:linear-gradient(#c4edff,#f0fbff 720px)}
+.portal a,.links a{color:inherit;text-underline-offset:4px}
+.mast{display:flex;align-items:center;justify-content:space-between;width:min(92%,1130px);margin:24px auto}
+.brand{display:flex;align-items:center;font:800 38px/1 Baloo;letter-spacing:-2px;text-decoration:none}
+.brand svg{width:46px;margin-right:7px;transform:rotate(-10deg)}
+.brand span{font-size:.64em;letter-spacing:-1px;margin-top:.35em}
+.toplink,.ticket span{background:#ffca3b;border:2px solid #142f54;box-shadow:0 3px #142f54;border-radius:32px;padding:10px 20px;font:800 18px/1.1 Baloo;text-decoration:none;text-align:center}
+.portal:has(.spiele) .toplink{display:none}
+.links{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,36px);background:#142f54;color:white;margin-top:auto;padding:10px 4px calc(10px + env(safe-area-inset-bottom));font:700 clamp(13px,3vw,16px)/1.4 Nunito,sans-serif}
+.links a{padding:10px 2px}
+.portal a:focus-visible,.links a:focus-visible{outline:3px solid #d7432c;outline-offset:5px}
+.portal main{width:min(92%,740px);margin:24px auto 64px;overflow-wrap:anywhere}
+.portal h1,.portal h2{font:800 clamp(36px,5vw,58px)/1 Baloo;letter-spacing:-.035em;margin:0 0 15px}
+.portal h2{font-size:27px;margin:32px 0 10px}
+.portal address{font-style:normal}
+.portal p{margin:0 0 16px}
+.portal main.spiele{width:min(92%,1130px);text-align:center}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.games a{display:flex;position:relative;text-decoration:none;background:#fffaf0;border:2.5px solid;border-radius:23px;padding:8px;box-shadow:0 5px #142f54;text-align:left;transition:transform .15s}
+.games a:hover{transform:translateY(-3px)}
+.games .ticket{flex-direction:column}
+.photo{height:160px;overflow:hidden;border-radius:14px}
+.view{width:100%;height:100%;object-fit:cover}
+.piece{position:absolute;right:13px;top:106px;display:flex;filter:drop-shadow(0 4px 3px #142f5444);transform:rotate(-8deg)}
+.piece img{height:76px;width:86px;object-fit:contain}
+.piece img+img{margin-left:-32px}
+.info{padding:0 11px}
+.games h2{font-size:30px;margin:20px 0 8px}
+.games p{font-size:16px;line-height:1.35}
+.ticket span{margin:auto 10px 12px}
+@media(max-width:940px){.games{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:670px){
+ .brand{font-size:30px}.brand svg{width:36px}.toplink{font-size:16px;padding:8px 14px}
+ .mast{margin:18px auto}.portal main{margin-top:16px;font-size:16px}
+ .games{grid-template-columns:1fr;gap:17px;margin-top:22px}
+ .games .ticket{flex-direction:row;align-items:stretch;gap:12px;padding:7px 10px 7px 7px;min-height:164px}
+ .games h2{font-size:clamp(20px,5.8vw,28px);margin:6px 0}
+ .games p{font-size:14px;line-height:1.25;margin:0 0 56px}
+ .photo{position:relative;flex:0 0 36%;height:auto}
+ .view{position:absolute;inset:0;object-position:72% center}
+ .meal .view{object-position:55% center}
+ .info{padding:0}.piece{top:auto;bottom:8px;left:8px;right:auto}.piece img{width:17vw;height:16vw;max-height:85px}
+ .games span{position:absolute;bottom:14px;right:12px;left:calc(36% + 13px);margin:0;font-size:16px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){.games a{transition:none}}
